@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.3em;
+      animation: pop 1s ease-out forwards;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      font-weight: 400;
+      animation: fadeIn 2s ease-in forwards;
+    }
+
+    .heart {
+      color: #ff6b81;
+      font-size: 2em;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      background-color: #fff;
+      color: #ff6b81;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff6b81;
+      color: #fff;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.8);
+      animation: floatUp 6s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday, <span id="name">Someone Special</span>! 🎉</h1>
+  <h2>Wishing you love, laughter, and endless joy today and always 💕</h2>
+  <div class="heart">❤️</div>
+  <button onclick="showMessage()">Click for a Surprise 🎁</button>
+
+  <audio id="song" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b9a39c13a.mp3?filename=happy-birthday-to-you-1256.mp3"></audio>
+
+  <script>
+    // Floating balloons
+    function createBalloons() {
+      for (let i = 0; i < 20; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+        balloon.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(balloon);
+      }
+    }
+
+    createBalloons();
+
+    function showMessage() {
+      document.getElementById("song").play();
+      alert("🎈 You are amazing! May your day be filled with magic and happiness 💖");
+    }
+
+    // Optional: change the name easily
+    const name = "💗 ATANU 💗"; // <-- change this
+    document.getElementById("name").textContent = name;
+  </script>
+</body>
+</html>
